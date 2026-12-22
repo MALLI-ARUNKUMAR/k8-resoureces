@@ -9,7 +9,7 @@ metadata:
     tier: frontend
     component: frontend
   annotations:
-    version: "1.30"
+    kubernetes.io/change-cause: " moving to 1.30"
 spec:
   replicas: 3
   selector:
