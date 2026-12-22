@@ -7,7 +7,7 @@ spec:
   selector:
     project: roboshop
     component: frontend
-    envirnoment: dev
+    environment: dev
   ports:
     - port: 80
-      targetport: 80    
+      targetPort: 80    
