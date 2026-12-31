@@ -3,6 +3,7 @@ kind: PersistentVolume
 metadata: 
   name: ebs
 spec:
+  
   accessModes:
     - ReadWriteOnce
   capacity:
@@ -36,6 +37,9 @@ spec:
       volumeMounts:
         - name: html-data
           mountPath: /usr/share/nginx/html
+  nodeSelector:
+    topology.kubernetes.io/zone: us-east-1        
+          
   volumes:
     - name: html-data 
       persistentVolumeClaim:
