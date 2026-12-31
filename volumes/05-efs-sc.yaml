@@ -8,3 +8,34 @@ parameters:
   fileSystemId: fs-0e58442b22e1fa3e2
   directoryPerms: "700"
 reclaimPolicy: Retain
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: roboshop-efs-pvc
+  namespace: roboshop
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: roboshop-efs
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app
+  namespace: roboshop
+spec:
+  containers:
+    - name: nginx
+      image: nginx
+      volumeMounts:
+        - name: html-data
+          mountPath: /usr/share/nginx/html       
+          
+  volumes:
+    - name: html-data 
+      persistentVolumeClaim:
+        claimName: roboshop-efs-pvc
