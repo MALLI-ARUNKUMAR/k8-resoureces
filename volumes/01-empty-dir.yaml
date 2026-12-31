@@ -11,7 +11,7 @@ spec:
           mountPath: /var/log/nginx
     - image: almalinux:9
       name: almalinux
-      commmand: ["sleep","2000"]
+      command: ["sleep","2000"]
       volumemounts:
         - name: nginx-loges
           mountPath: /mnt/nginx-logs
